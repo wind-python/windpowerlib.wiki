@@ -17,9 +17,9 @@ This is a guide on how to publish and ship a new release of the windpowerlib.
 
 ### Actual release process
 1. Merge `dev` to `master`
-3. Create a [release tag](https://github.com/openego/edisgo/releases) on `master`. Preferably, use GitHub for that.
-4. Pull master to your local repository (incl. new tag)
-5. Release via [PyPI](https://pypi.python.org/pypi/edisgo) (if you don't have permissions for this repo, ask someone who does)
+3. Create a [release tag](https://github.com/wind-python/windpowerlib/releases) on `master`. 
+4. Pull master to your local repository and check if the new tag is there.
+5. Release via [PyPI](https://pypi.python.org) (if you don't have permissions for this repo, ask someone who does)
    1. The upload requires a `~/.pypirc` file with your PyPI credentials.
    2. Make sure you are in `master` branch.
    3. Use `python3 setup.py register sdist upload` to register and upload package to PyPI.
