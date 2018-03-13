@@ -26,6 +26,6 @@ This is a guide on how to publish and ship a new release of the windpowerlib.
 
 
 ### After the release
-1. Set version for next release in setup.py of `dev`
+1. Set version for next release in setup.py and [`__init__` file](https://github.com/wind-python/windpowerlib/blob/dev/windpowerlib/__init__.py) of `dev`
 2. Create "What's new" file for next version
 2. Celebrate! :fireworks: :champagne: :clap:
