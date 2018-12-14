@@ -27,8 +27,8 @@ This is a guide on how to publish and ship a new release of the windpowerlib.
 4. Pull master to your local repository and check if the new tag is there.
 5. Release via [PyPI](https://pypi.python.org) (this [link](http://peterdowns.com/posts/first-time-with-pypi.html) may be helpful).
    1. The upload requires a `~/.pypirc` file with your PyPI credentials.
-   2. Make sure you are in `master` branch.
-   3. Use `python3 setup.py register sdist upload` to register and upload package to PyPI.
+   2. Make sure you are in `master` branch and the latest commit.
+   3. Use `python setup.py register sdist upload` to register and upload package to PyPI.
 
 
 ### After the release
