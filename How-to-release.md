@@ -8,15 +8,21 @@ This is a guide on how to publish and ship a new release of the windpowerlib.
 2. Make sure desired changes (PRs) are merged to `dev`
 2. Check docs
     1. Build docs locally
-
        `sphinx-build -b html path/to/doc/ output/path/`
     2. Remove errors and warnings as far as possible
 3. What's new
     1. Set release date in "What's new"
     2. Make sure list of changes, bug fixes and new features is complete. Consider to scan issues attached to the milestone that were closed.
+4. README
+    1. Last check on README file because it will be the first page on PyPi
+    2. Check the rendering of the README file.
+        a) `pip install readme_renderer`
+        b) `python setup.py check -r -s`
+        c) If errors occur fix them now and check again (b). It is NOT possible to fix them after the release.
 
 ### Actual release process
 1. Merge `dev` to `master`
+2. Check the rendering of the README file  on the master `python setup.py check -r -s`
 3. Create a [release tag](https://github.com/wind-python/windpowerlib/releases) on `master`. 
 4. Pull master to your local repository and check if the new tag is there.
 5. Release via [PyPI](https://pypi.python.org) (this [link](http://peterdowns.com/posts/first-time-with-pypi.html) may be helpful).
