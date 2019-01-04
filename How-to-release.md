@@ -16,9 +16,9 @@ This is a guide on how to publish and ship a new release of the windpowerlib.
 4. README
     1. Last check on README file because it will be the first page on PyPi
     2. Check the rendering of the README file.
-        a) `pip install readme_renderer`
-        b) `python setup.py check -r -s`
-        c) If errors occur fix them now and check again (b). It is NOT possible to fix them after the release.
+        1. `pip install readme_renderer`
+        2. `python setup.py check -r -s`
+        3. If errors occur fix them now and check again (b). It is NOT possible to fix them after the release.
 
 ### Actual release process
 1. Merge `dev` to `master`
