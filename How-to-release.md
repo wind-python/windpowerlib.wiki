@@ -29,6 +29,7 @@ This is a guide on how to publish and ship a new release of the windpowerlib.
    1. The upload requires a `~/.pypirc` file with your PyPI credentials.
    2. Make sure you are in `master` branch and the latest commit.
    3. Use `python setup.py register sdist upload` to register and upload package to PyPI.
+6. Adapt the zenodo entry according to [#6](https://github.com/wind-python/windpowerlib/issues/6) and add the actual badge to the README file.
 
 
 ### After the release
