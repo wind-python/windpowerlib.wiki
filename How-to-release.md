@@ -4,6 +4,7 @@ This is a guide on how to publish and ship a new release of the windpowerlib.
 1. Check `setup.py`
     1. Version correct?
     2. Version of depending packages: Are lower and upper limits correct? Are new versions included?
+       COMMENT: put upper limit of next version that could have an API break (example: pandas newest version: 0.23.1 --> put 0.24.0 as upper limit
 2. Update version number in [`__init__` file](https://github.com/wind-python/windpowerlib/blob/dev/windpowerlib/__init__.py) 
 2. Make sure desired changes (PRs) are merged to `dev`
 2. Check docs
