@@ -25,7 +25,7 @@ This is a guide on how to publish and ship a new release of the windpowerlib.
 1. Merge `dev` to `master`
 2. Check the rendering of the README file  on the master `python setup.py check -r -s`
 3. Create a [release tag](https://github.com/wind-python/windpowerlib/releases) on `master`. 
-4. Pull master to your local repository and check if the new tag is there.
+4. Pull master to your local repository and check if the new tag is there. (If you do not see the tag type 'git fetch'.)
 5. Release via [PyPI](https://pypi.python.org) (this [link](http://peterdowns.com/posts/first-time-with-pypi.html) may be helpful).
    1. The upload requires a `~/.pypirc` file with your PyPI credentials.
    2. Make sure you are in `master` branch and the latest commit.
