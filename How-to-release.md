@@ -26,10 +26,22 @@ This is a guide on how to publish and ship a new release of the windpowerlib.
 2. Check the rendering of the README file  on the master `python setup.py check -r -s`
 3. Create a [release tag](https://github.com/wind-python/windpowerlib/releases) on `master`. 
 4. Pull master to your local repository and check if the new tag is there. (If you do not see the tag type 'git fetch'.)
-5. Release via [PyPI](https://pypi.python.org) (this [link](http://peterdowns.com/posts/first-time-with-pypi.html) may be helpful).
-   1. The upload requires a `~/.pypirc` file with your PyPI credentials.
-   2. Make sure you are in `master` branch and the latest commit.
-   3. Use `python setup.py register sdist upload` to register and upload package to PyPI.
+5. Release via [PyPI](https://pypi.python.org) (this [link](https://packaging.python.org/tutorials/packaging-projects/#generating-distribution-archives) may be helpful).
+   1. Make sure you are in `master` branch and the latest commit.
+   2. Make sure you have the latest versions of setuptools and wheel installed:
+
+      `python3 -m pip install --user --upgrade setuptools wheel`
+
+   3. Now run this command from the same directory where setup.py is located:
+
+      `python3 setup.py sdist bdist_wheel`
+
+   4. Run Twine to upload all of the archives under dist to TestPyPI (you need to [register at TestPyPI](https://test.pypi.org/account/register/) first)
+
+      `(python3 -m) twine upload --repository-url https://test.pypi.org/legacy/ dist/*`
+
+   5. Upload package to PyPI.
+      `twine upload dist/*`
 6. Adapt the zenodo entry according to [#6](https://github.com/wind-python/windpowerlib/issues/6) and add the actual badge to the README file.
 
 
