@@ -40,8 +40,14 @@ This is a guide on how to publish and ship a new release of the windpowerlib.
 
       `(python3 -m) twine upload --repository-url https://test.pypi.org/legacy/ dist/*`
 
-   5. Upload package to PyPI.
+   5. Before uploading to PyPI you can now test the uploaded package by installing it from TestPyPI and check if everything works correctly.
+
+      `python3 -m pip install --index-url https://test.pypi.org/simple/ --no-deps example-pkg-your-username`
+
+   6. If everything works as expected you can now upload the new windpowerlib version to PyPI.
+
       `twine upload dist/*`
+
 6. Adapt the zenodo entry according to [#6](https://github.com/wind-python/windpowerlib/issues/6) and add the actual badge to the README file.
 
 
