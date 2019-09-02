@@ -14,12 +14,6 @@ This is a guide on how to publish and ship a new release of the windpowerlib.
 3. What's new
     1. Set release date in "What's new"
     2. Make sure list of changes, bug fixes and new features is complete. Consider to scan issues attached to the milestone that were closed.
-4. README
-    1. Last check on README file because it will be the first page on PyPi
-    2. Check the rendering of the README file.
-        1. `pip install readme_renderer`
-        2. `python setup.py check -r -s`
-        3. If errors occur fix them now and check again (b). It is NOT possible to fix them after the release.
 
 ### Actual release process
 1. Merge `dev` to `master`
@@ -30,21 +24,27 @@ This is a guide on how to publish and ship a new release of the windpowerlib.
    1. Make sure you are in `master` branch and the latest commit.
    2. Make sure you have the latest versions of setuptools and wheel installed:
 
-      `python3 -m pip install --user --upgrade setuptools wheel`
+      `python3 -m pip install --user --upgrade setuptools wheel twine`
 
    3. Now run this command from the same directory where setup.py is located:
 
       `python3 setup.py sdist bdist_wheel`
 
-   4. Run Twine to upload all of the archives under dist to TestPyPI (you need to [register at TestPyPI](https://test.pypi.org/account/register/) first)
+   4. README - Last check on README file because it will be the first page on PyPi
+
+      `python3 -m twine check dist/*`
+      
+      If errors occur fix them now and check again. It is NOT possible to fix them after the release.
+
+   5. Run Twine to upload all of the archives under dist to TestPyPI (you need to [register at TestPyPI](https://test.pypi.org/account/register/) first)
 
       `(python3 -m) twine upload --repository-url https://test.pypi.org/legacy/ dist/*`
 
-   5. Before uploading to PyPI you can now test the uploaded package by installing it from TestPyPI and check if everything works correctly.
+   6. Before uploading to PyPI you can now test the uploaded package by installing it from TestPyPI and check if everything works correctly.
 
       `python3 -m pip install --index-url https://test.pypi.org/simple/ --no-deps example-pkg-your-username`
 
-   6. If everything works as expected you can now upload the new windpowerlib version to PyPI.
+   7. If everything works as expected you can now upload the new windpowerlib version to PyPI.
 
       `twine upload dist/*`
 
