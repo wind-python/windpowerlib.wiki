@@ -14,6 +14,7 @@ This is a guide on how to publish and ship a new release of the windpowerlib.
 3. What's new
     1. Set release date in "What's new"
     2. Make sure list of changes, bug fixes and new features is complete. Consider to scan issues attached to the milestone that were closed.
+    3. Add what's new file to whats_new.rst
 
 ### Actual release process
 1. Merge `dev` to `master`
@@ -40,7 +41,7 @@ This is a guide on how to publish and ship a new release of the windpowerlib.
 
       `(python3 -m) twine upload --repository-url https://test.pypi.org/legacy/ dist/*`
 
-   6. Before uploading to PyPI you can now test the uploaded package by installing it from TestPyPI and check if everything works correctly.
+   6. Before uploading to PyPI you can now test the uploaded package by installing it from TestPyPI and check if everything works correctly (e.g. run an example).
 
       `python3 -m pip install --index-url https://test.pypi.org/simple/ --no-deps example-pkg-your-username`
 
@@ -48,7 +49,7 @@ This is a guide on how to publish and ship a new release of the windpowerlib.
 
       `twine upload dist/*`
 
-6. Adapt the zenodo entry according to [#6](https://github.com/wind-python/windpowerlib/issues/6) and add the actual badge to the README file.
+6. Adapt the zenodo entry according to [#6](https://github.com/wind-python/windpowerlib/issues/6).
 
 
 ### After the release
