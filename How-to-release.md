@@ -43,7 +43,7 @@ This is a guide on how to publish and ship a new release of the windpowerlib.
 
    6. Before uploading to PyPI you can now test the uploaded package by installing it from TestPyPI and check if everything works correctly (e.g. run an example).
 
-      `python3 -m pip install --index-url https://test.pypi.org/simple/ --no-deps example-pkg-your-username`
+      `pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple windpowerlib`
 
    7. If everything works as expected you can now upload the new windpowerlib version to PyPI.
 
