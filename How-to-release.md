@@ -18,14 +18,14 @@ This is a guide on how to publish and ship a new release of the windpowerlib.
 
 ### Actual release process
 1. Merge `dev` to `master`
-2. Check the rendering of the README file  on the master `python setup.py check -r -s`
+2. Check the rendering of the README file  on the master `python setup.py check -r -s` (This might give an error due to duplicated references, but is not actually a problem. In that case, check that the default `python setup.py check -m` does not result in an error and if it doesn't it is fine.)
 3. Create a [release tag](https://github.com/wind-python/windpowerlib/releases) on `master`. 
 4. Pull master to your local repository and check if the new tag is there. (If you do not see the tag type 'git fetch'.)
 5. Release via [PyPI](https://pypi.python.org) (this [link](https://packaging.python.org/tutorials/packaging-projects/#generating-distribution-archives) may be helpful).
    1. Make sure you are in `master` branch and the latest commit.
    2. Make sure you have the latest versions of setuptools and wheel installed:
 
-      `python3 -m pip install --user --upgrade setuptools wheel twine`
+      `python3 -m pip install --upgrade setuptools wheel twine`
 
    3. Now run this command from the same directory where setup.py is located:
 
@@ -49,7 +49,7 @@ This is a guide on how to publish and ship a new release of the windpowerlib.
 
       `twine upload dist/*`
 
-6. Adapt the zenodo entry according to [#6](https://github.com/wind-python/windpowerlib/issues/6).
+6. (Newest version is automatically registered at zenodo. Check [here](https://zenodo.org/records/10685057)).
 
 
 ### After the release
